@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-sand-50 font-body text-forest-950 antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    line-height: 120%;
+  }
+
+  p {
+    line-height: 150%;
+  }
+
+  ::selection {
+    @apply bg-forest-200 text-forest-900;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium tracking-wide transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-500 focus-visible:ring-offset-2 disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply btn bg-forest-600 text-white shadow-soft hover:bg-forest-700 hover:shadow-card active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply btn bg-white text-forest-800 shadow-soft ring-1 ring-forest-200 hover:bg-forest-50 active:scale-[0.98];
+  }
+
+  .btn-ghost-light {
+    @apply btn bg-white/10 text-white ring-1 ring-white/30 backdrop-blur-sm hover:bg-white/20;
+  }
+
+  .section-label {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-forest-600;
+  }
+
+  .section-label-line::before {
+    content: '';
+    @apply block h-px w-8 bg-forest-400;
+  }
+
+  .eyebrow-title {
+    @apply mt-3 text-3xl font-medium text-forest-950 sm:text-4xl lg:text-[2.75rem];
+  }
+}
