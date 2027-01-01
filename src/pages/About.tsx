@@ -42,7 +42,7 @@ const exploreCards = [
     icon: Sparkles,
     title: 'Heritage & Culture',
     body: 'Pallava cave shrines, Jain heritage, silk-weaving towns and a living calendar of festivals.',
-    to: '/events',
+    to: '/destinations',
   },
   {
     icon: UtensilsCrossed,
@@ -171,7 +171,7 @@ export default function About() {
               <p>
                 This platform was created to change that — to give travellers a single, honest
                 guide to the entire district. Every destination gets its own page with photos,
-                context and practical guidance; festivals, food culture and travel logistics get
+                context and practical guidance; food culture and travel logistics get
                 sections of their own.
               </p>
               <p>

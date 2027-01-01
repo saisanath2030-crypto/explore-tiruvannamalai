@@ -297,8 +297,8 @@ export default function DestinationDetail() {
           </div>
           <Reveal delay={0.2}>
             <div className="mt-10 text-center">
-              <Link to="/trip-planner" className="btn-primary">
-                Plan your trip
+              <Link to="/destinations" className="btn-primary">
+                Explore more destinations
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>

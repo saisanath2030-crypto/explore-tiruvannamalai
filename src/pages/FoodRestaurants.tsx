@@ -16,7 +16,7 @@ import SectionHeading from '@/components/ui/SectionHeading';
 import Reveal from '@/components/ui/Reveal';
 import FoodFilters from '@/components/food/FoodFilters';
 import { foodCultureNotes, restaurants, type FoodCategory } from '@/data/restaurants';
-import { cn } from '@/lib/utils';
+
 
 const heroImage =
   'https://images.pexels.com/photos/20422138/pexels-photo-20422138.jpeg?auto=compress&cs=tinysrgb&w=1600';
@@ -185,15 +185,11 @@ export default function FoodRestaurants() {
           <SectionHeading
             align="center"
             label="Keep exploring"
-            title="Plan your food trail with your trip"
-            description="Building a day-by-day plan? Add a long lunch at a traditional mess, an evening snack run, and a hill café stop where the route allows."
+            title="Pair your food trail with the district"
+            description="From temple-town tiffin rooms to hill cafés, browse the district's food stops and the destinations around them."
             light
           />
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link to="/trip-planner" className={cn('btn-primary')}>
-              Open the Trip Planner
-              <ArrowRight className="h-4 w-4" />
-            </Link>
             <Link
               to="/destinations"
               className="btn-ghost-light"

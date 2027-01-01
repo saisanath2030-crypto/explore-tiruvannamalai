@@ -113,9 +113,6 @@ export default function Hero() {
               Explore Destinations
               <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link to="/trip-planner" className="btn-ghost-light">
-              Plan Your Trip
-            </Link>
           </motion.div>
         </motion.div>
       </div>

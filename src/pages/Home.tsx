@@ -5,12 +5,10 @@ import { ArrowRight, Check, Compass, Mail } from 'lucide-react';
 import Hero from '@/components/home/Hero';
 import CategoryGrid from '@/components/home/CategoryGrid';
 import DestinationGrid from '@/components/home/DestinationGrid';
-import EventGrid from '@/components/home/EventGrid';
 import SectionHeading from '@/components/ui/SectionHeading';
 import Reveal from '@/components/ui/Reveal';
 import { categories } from '@/data/categories';
 import { destinations } from '@/data/destinations';
-import { events } from '@/data/events';
 
 const stats = [
   { value: '14 km', label: 'Sacred hill circumambulation path' },
@@ -310,32 +308,8 @@ export default function Home() {
                 Some journeys are measured in kilometres. This one is measured in silences — a road,
                 a hill and whatever you carry with you.
               </p>
-              <Link to="/gallery" className="btn-primary mt-9">
-                View the Gallery
-                <ArrowRight className="h-4 w-4" />
-              </Link>
             </div>
           </Reveal>
-        </div>
-      </section>
-
-      {/* Events & festivals */}
-      <section className="bg-sand-50 py-20 sm:py-24">
-        <div className="container-x">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading
-              label="Events & Festivals"
-              title="Time your visit with a celebration"
-              description="Dates for lunar-calendar festivals vary year to year — always confirm before travelling."
-            />
-            <Link to="/events" className="btn-secondary shrink-0">
-              All events
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-          <div className="mt-12">
-            <EventGrid events={events} />
-          </div>
         </div>
       </section>
 

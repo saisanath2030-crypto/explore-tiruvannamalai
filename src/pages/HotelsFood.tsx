@@ -5,7 +5,7 @@ import SectionHeading from '@/components/ui/SectionHeading';
 import Reveal from '@/components/ui/Reveal';
 import StayFilters from '@/components/stays/StayFilters';
 import { properties, type AccommodationType } from '@/data/accommodations';
-import { cn } from '@/lib/utils';
+
 
 const heroImage =
   'https://images.pexels.com/photos/2736388/pexels-photo-2736388.jpeg?auto=compress&cs=tinysrgb&w=1600';
@@ -122,18 +122,9 @@ export default function HotelsFood() {
           <SectionHeading
             align="center"
             label="Planning ahead"
-            title="Pair your stay with your itinerary"
-            description="Use the Trip Planner to build your days first, then choose a stay that fits your route — temple town for girivalam, the hills for cool mornings, or Chengam for the dams."
+            title="Pair your stay with your route"
+            description="Choose a stay that fits your plans — temple town for girivalam, the hills for cool mornings, or Chengam for the dams."
           />
-          <div className="mt-6 flex justify-center">
-            <Link
-              to="/trip-planner"
-              className={cn('btn-primary')}
-            >
-              Open the Trip Planner
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
         </div>
       </section>
     </>

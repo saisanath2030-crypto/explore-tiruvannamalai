@@ -7,11 +7,8 @@ export const navItems: NavItem[] = [
   { label: 'Home', path: '/' },
   { label: 'Destinations', path: '/destinations' },
   { label: 'Explore Map', path: '/explore-map' },
-  { label: 'Trip Planner', path: '/trip-planner' },
   { label: 'Hotels & Food', path: '/hotels-food' },
   { label: 'Travel Guide', path: '/travel-guide' },
-  { label: 'Events', path: '/events' },
-  { label: 'Gallery', path: '/gallery' },
   { label: 'About Us', path: '/about-us' },
 ];
 
@@ -27,7 +24,6 @@ export const footerColumns: FooterColumn[] = [
       { label: 'Home', path: '/' },
       { label: 'Destinations', path: '/destinations' },
       { label: 'Explore Map', path: '/explore-map' },
-      { label: 'Gallery', path: '/gallery' },
       { label: 'About Us', path: '/about-us' },
     ],
   },
@@ -44,10 +40,8 @@ export const footerColumns: FooterColumn[] = [
   {
     title: 'Travel Information',
     links: [
-      { label: 'Trip Planner', path: '/trip-planner' },
       { label: 'Hotels & Food', path: '/hotels-food' },
       { label: 'Travel Guide', path: '/travel-guide' },
-      { label: 'Events', path: '/events' },
       { label: 'Experiences', path: '/experiences' },
     ],
   },
