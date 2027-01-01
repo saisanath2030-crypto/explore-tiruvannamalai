@@ -1,0 +1,38 @@
+export default {
+  categories: {
+    temples: 'Temples',
+    hillsNature: 'Hills & Nature',
+    waterfalls: 'Waterfalls',
+    damsLakes: 'Dams & Lakes',
+    historical: 'Historical Places',
+    wildlife: 'Wildlife',
+    adventure: 'Adventure',
+    hiddenPlaces: 'Hidden Places',
+  },
+  destinationCategories: {
+    all: 'All',
+    temples: 'Temples',
+    hillsMountains: 'Hills & Mountains',
+    waterfalls: 'Waterfalls',
+    damsLakes: 'Dams & Lakes',
+    historicalPlaces: 'Historical Places',
+    natureWildlife: 'Nature & Wildlife',
+    adventure: 'Adventure',
+  },
+  destinationAreas: {
+    all: 'All areas',
+    tiruvannamalai: 'Tiruvannamalai',
+    polur: 'Polur',
+    chengam: 'Chengam',
+    arani: 'Arani',
+    vandavasi: 'Vandavasi',
+    cheyyar: 'Cheyyar',
+    chetpet: 'Chetpet',
+    other: 'Other areas',
+  },
+  commonLabels: {
+    overview: 'Overview',
+    history: 'History & Significance',
+    attractions: 'Main Attractions',
+  },
+};

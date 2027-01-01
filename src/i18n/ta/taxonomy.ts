@@ -1,0 +1,38 @@
+export default {
+  categories: {
+    temples: 'கோயில்கள்',
+    hillsNature: 'மலைகள் & இயற்கை',
+    waterfalls: 'நீர்வீழ்ச்சிகள்',
+    damsLakes: 'அணைகள் & ஏரிகள்',
+    historical: 'வரலாற்று இடங்கள்',
+    wildlife: 'வனவிலங்குகள்',
+    adventure: 'சாகசம்',
+    hiddenPlaces: 'மறைந்த இடங்கள்',
+  },
+  destinationCategories: {
+    all: 'அனைத்தும்',
+    temples: 'கோயில்கள்',
+    hillsMountains: 'மலைகள் & மலைத்தொடர்கள்',
+    waterfalls: 'நீர்வீழ்ச்சிகள்',
+    damsLakes: 'அணைகள் & ஏரிகள்',
+    historicalPlaces: 'வரலாற்று இடங்கள்',
+    natureWildlife: 'இயற்கை & வனவிலங்குகள்',
+    adventure: 'சாகசம்',
+  },
+  destinationAreas: {
+    all: 'அனைத்து பகுதிகளும்',
+    tiruvannamalai: 'திருவண்ணாமலை',
+    polur: 'போளூர்',
+    chengam: 'செங்கம்',
+    arani: 'ஆரணி',
+    vandavasi: 'வந்தவாசி',
+    cheyyar: 'செஞ்சை',
+    chetpet: 'செட்பேட்டை',
+    other: 'பிற பகுதிகள்',
+  },
+  commonLabels: {
+    overview: 'மேலோட்டம்',
+    history: 'வரலாறு & சிறப்பு',
+    attractions: 'முக்கிய ஈர்ப்புகள்',
+  },
+};

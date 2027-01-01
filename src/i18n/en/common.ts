@@ -1,0 +1,35 @@
+export default {
+  common: {
+    buttons: {
+      explore: 'Explore',
+      viewAll: 'View all',
+      learnMore: 'Learn more',
+      readMore: 'Read more',
+      search: 'Search',
+      clearFilters: 'Clear all filters',
+      back: 'Back',
+      backHome: 'Back to home',
+      share: 'Share',
+      close: 'Close',
+      openMenu: 'Open menu',
+      closeMenu: 'Close menu',
+    },
+    breadcrumb: {
+      home: 'Home',
+    },
+    labels: {
+      notAvailable: 'Information not available yet',
+      comingSoon: 'Coming soon',
+      favourite: 'Save to favourites',
+      shareDestination: 'Share this place',
+      copied: 'Copied to clipboard',
+      results: 'results',
+      showing: 'Showing',
+      of: 'of',
+      noResults: 'No results found',
+      noResultsBody: 'Try adjusting your filters or search to see more.',
+      language: 'Language',
+      selectLanguage: 'Select language',
+    },
+  },
+};

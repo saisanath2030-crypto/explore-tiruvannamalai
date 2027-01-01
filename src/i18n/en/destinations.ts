@@ -1,0 +1,65 @@
+export default {
+  destinations: {
+    breadcrumb: 'Destinations',
+    hero: {
+      title: 'Destinations',
+      subtitle:
+        'Temples, hills, waterfalls and heritage towns — twelve places that together tell the story of the district.',
+    },
+    filters: {
+      searchPlaceholder: 'Search destinations…',
+      searchLabel: 'Search destinations',
+      category: 'Category',
+      area: 'Area',
+      categoryAll: 'All',
+      areaAll: 'All areas',
+      resultsCount: '{{count}} destination found',
+      resultsCountOther: '{{count}} destinations found',
+      clear: 'Clear all filters',
+      emptyTitle: 'No destinations match',
+      emptyBody: 'Try a different search or clear a filter to see the full list.',
+      favouritesOnly: 'Favourites only',
+    },
+    card: {
+      favourite: 'Save to favourites',
+      saved: 'Saved to favourites',
+      share: 'Share',
+      area: 'Area',
+      explore: 'Explore',
+    },
+    detail: {
+      back: 'Back to all destinations',
+      breadcrumb: 'Destinations',
+      highlights: 'Highlights',
+      experiences: 'Things to do',
+      gallery: 'Gallery',
+      viewGallery: 'View gallery',
+      visitorInfo: {
+        title: 'Visitor information',
+        location: 'Location',
+        howToReach: 'How to reach',
+        bestTime: 'Best time to visit',
+        entryFee: 'Entry fee',
+        openingHours: 'Opening hours',
+        guidelines: 'Guidelines',
+      },
+      mapLink: 'Open in Google Maps',
+      mapNotAvailable: 'Map point not available yet',
+      tips: {
+        label: 'Travel Tips',
+        title: 'A few things worth knowing',
+      },
+      cta: 'Explore more destinations',
+      nearby: {
+        label: 'Nearby',
+        title: 'Places close to {{name}}',
+      },
+      notFound: {
+        title: 'Destination not found',
+        body: 'The destination you are looking for is not in our guide yet.',
+        cta: 'Browse all destinations',
+      },
+      shareCopied: 'Link copied to clipboard',
+    },
+  },
+};
