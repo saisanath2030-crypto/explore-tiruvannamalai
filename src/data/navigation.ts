@@ -1,3 +1,21 @@
+export interface NavItem {
+  key: 'home' | 'destinations' | 'exploreMap' | 'hotelsFood' | 'travelGuide' | 'aboutUs';
+  path: string;
+}
+
+export const navItems: NavItem[] = [
+  { key: 'home', path: '/' },
+  { key: 'destinations', path: '/destinations' },
+  { key: 'exploreMap', path: '/explore-map' },
+  { key: 'hotelsFood', path: '/hotels-food' },
+  { key: 'travelGuide', path: '/travel-guide' },
+  { key: 'aboutUs', path: '/about-us' },
+];
+
+export type Language = 'en' | 'ta';
+
+export const DEFAULT_LANGUAGE: Language = 'en';
+
 export interface FooterLink {
   key:
     | 'home'

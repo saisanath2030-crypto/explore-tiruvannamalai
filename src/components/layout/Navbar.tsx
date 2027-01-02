@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Check, ChevronDown, Globe, Menu, Mountain, X } from 'lucide-react';
 import { navItems } from '@/data/navigation';
-import i18n, { STORAGE_KEY, type AppLanguage } from '@/i18n';
+import { STORAGE_KEY, type AppLanguage } from '@/i18n';
 import { cn } from '@/lib/utils';
 
 const languages: { code: AppLanguage; native: string }[] = [
@@ -13,14 +13,10 @@ const languages: { code: AppLanguage; native: string }[] = [
 ];
 
 function LanguageSelector({ solid }: { solid: boolean }) {
-  const { t } = useTranslation();
-  const [language, setLanguage] = useState<AppLanguage>(i18n.language as AppLanguage);
+  const { t, i18n } = useTranslation();
+  const [language, setLanguage] = useState<AppLanguage>((i18n.language as AppLanguage) ?? 'en');
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    setLanguage(getStoredLanguage());
-  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -39,6 +35,7 @@ function LanguageSelector({ solid }: { solid: boolean }) {
     void i18n.changeLanguage(code);
     localStorage.setItem(STORAGE_KEY, code);
   };
+
 
   return (
     <div ref={ref} className="relative">
