@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Facebook, Instagram, Mountain, Twitter, Youtube } from 'lucide-react';
 import { footerColumns } from '@/data/navigation';
 
@@ -10,6 +11,8 @@ const socials = [
 ];
 
 export default function Footer() {
+  const { t } = useTranslation();
+
   return (
     <footer className="bg-forest-950 text-white/70">
       <div className="container-x grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-5 lg:py-20">
@@ -22,10 +25,7 @@ export default function Footer() {
               Explore Tiruvannamalai
             </span>
           </Link>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed">
-            A complete travel companion for the district of the sacred hill — its temples, forests,
-            festivals, food and villages, gathered in one place for every kind of traveller.
-          </p>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed">{t('footer.description')}</p>
           <div className="mt-5 flex gap-2">
             {socials.map(({ label, icon: Icon }) => (
               <a
@@ -41,18 +41,18 @@ export default function Footer() {
         </div>
 
         {footerColumns.map((column) => (
-          <nav key={column.title} aria-label={column.title}>
+          <nav key={column.key} aria-label={t(`footer.columns.${column.key}`)}>
             <h3 className="text-sm font-semibold uppercase tracking-[0.18em] text-white">
-              {column.title}
+              {t(`footer.columns.${column.key}`)}
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {column.links.map((link) => (
-                <li key={`${column.title}-${link.label}`}>
+                <li key={`${column.key}-${link.key}`}>
                   <Link
                     to={link.path}
                     className="inline-block transition-all duration-200 hover:translate-x-0.5 hover:text-white"
                   >
-                    {link.label}
+                    {t(`footer.links.${link.key}`)}
                   </Link>
                 </li>
               ))}
@@ -63,8 +63,8 @@ export default function Footer() {
 
       <div className="border-t border-white/10">
         <div className="container-x flex flex-col items-center justify-between gap-3 py-6 text-xs sm:flex-row">
-          <p>© {new Date().getFullYear()} Explore Tiruvannamalai. All rights reserved.</p>
-          <p>Crafted with care for the land of the sacred hill.</p>
+          <p>© {new Date().getFullYear()} {t('footer.copyright')}</p>
+          <p>{t('footer.tagline')}</p>
         </div>
       </div>
     </footer>

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { ArrowRight, Check, Compass, Mail } from 'lucide-react';
 import Hero from '@/components/home/Hero';
 import CategoryGrid from '@/components/home/CategoryGrid';
@@ -10,39 +11,27 @@ import Reveal from '@/components/ui/Reveal';
 import { categories } from '@/data/categories';
 import { destinations } from '@/data/destinations';
 
-const stats = [
-  { value: '14 km', label: 'Sacred hill circumambulation path' },
-  { value: '1,000+', label: 'Years of living temple heritage' },
-  { value: '8', label: 'Shrines along the girivalam route' },
-  { value: '2', label: 'Hill ranges to explore' },
-];
+const statKeys = ['girivalam', 'heritage', 'shrines', 'ranges'] as const;
 
 const featureCards = [
   {
     id: 'nature',
-    label: 'Nature & Hills',
-    title: 'Breathe in the hills and forests',
-    description:
-      'From the quiet viewpoints of the Jawadhu range to monsoon waterfalls and reservoir sunsets, the district rewards travellers who slow down and head outdoors.',
+    key: 'nature',
     image:
       'https://images.pexels.com/photos/35463580/pexels-photo-35463580.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    imageAlt: 'A waterfall in dense green forest',
     path: '/destinations',
   },
   {
     id: 'spiritual',
-    label: 'Temples & Spirituality',
-    title: 'Walk a landscape of faith',
-    description:
-      'A millennium of devotion lives in these stones — temple towers, cave shrines, ashrams and the full-moon walk around the sacred hill itself.',
+    key: 'spiritual',
     image:
       'https://images.pexels.com/photos/41531099/pexels-photo-41531099.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    imageAlt: 'Temple gopuram under a clear sky',
     path: '/destinations',
   },
-];
+] as const;
 
 function Newsletter() {
+  const { t } = useTranslation();
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
@@ -60,16 +49,15 @@ function Newsletter() {
               <Mail className="h-5 w-5" />
             </span>
             <h2 className="mt-5 font-display text-3xl font-medium text-white sm:text-4xl">
-              Postcards from the sacred hill
+              {t('home.newsletter.title')}
             </h2>
             <p className="mx-auto mt-3 max-w-md text-sm text-white/70 sm:text-base">
-              Seasonal travel ideas, festival reminders and hidden corners of the district — a short
-              letter, a few times a year.
+              {t('home.newsletter.body')}
             </p>
             {subscribed ? (
               <p className="mx-auto mt-8 inline-flex items-center gap-2 rounded-full bg-emerald2-500/15 px-5 py-3 text-sm font-medium text-emerald2-200 ring-1 ring-emerald2-400/30">
                 <Check className="h-4 w-4" />
-                You're on the list. See you at the next full moon.
+                {t('home.newsletter.subscribed')}
               </p>
             ) : (
               <form onSubmit={submit} className="mx-auto mt-8 flex max-w-md flex-col gap-3 sm:flex-row">
@@ -78,12 +66,12 @@ function Newsletter() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Your email address"
-                  aria-label="Email address"
+                  placeholder={t('home.newsletter.emailPlaceholder')}
+                  aria-label={t('home.newsletter.emailAria')}
                   className="w-full min-w-0 rounded-full border-0 bg-white/10 px-5 py-3 text-sm text-white ring-1 ring-white/20 placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-emerald2-400"
                 />
                 <button type="submit" className="btn-primary shrink-0">
-                  Subscribe
+                  {t('home.newsletter.subscribe')}
                 </button>
               </form>
             )}
@@ -95,14 +83,16 @@ function Newsletter() {
 }
 
 function MapPreview() {
+  const { t } = useTranslation();
+
   return (
     <section className="bg-white py-20 sm:py-24">
       <div className="container-x">
         <SectionHeading
           align="center"
-          label="District Map"
-          title="See the whole district at a glance"
-          description="Temples, hills, waterfalls and food stops plotted on one map — so you can plan routes before you arrive."
+          label={t('home.mapPreview.label')}
+          title={t('home.mapPreview.title')}
+          description={t('home.mapPreview.description')}
         />
         <Reveal delay={0.1}>
           <div className="relative mx-auto mt-12 max-w-4xl overflow-hidden rounded-4xl shadow-card ring-1 ring-forest-100">
@@ -112,16 +102,16 @@ function MapPreview() {
                   <Compass className="h-7 w-7" />
                 </span>
                 <p className="mt-4 font-display text-xl font-semibold text-forest-900">
-                  Interactive map coming soon
+                  {t('home.mapPreview.placeholderTitle')}
                 </p>
                 <p className="mt-1 text-sm text-forest-800/60">
-                  A district-wide map with every stop will live here.
+                  {t('home.mapPreview.placeholderBody')}
                 </p>
               </div>
             </div>
             <div className="absolute inset-x-0 bottom-0 flex justify-center bg-gradient-to-t from-white/95 to-transparent p-6">
               <Link to="/explore-map" className="btn-primary">
-                Explore District Map
+                {t('home.mapPreview.cta')}
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
@@ -133,6 +123,7 @@ function MapPreview() {
 }
 
 export default function Home() {
+  const { t } = useTranslation();
   const reducedMotion = useReducedMotion();
   const { scrollY } = useScroll();
   const inspirationY = useTransform(scrollY, [0, 1200], [0, reducedMotion ? 0 : 80]);
@@ -145,12 +136,12 @@ export default function Home() {
       {/* Stats */}
       <section className="border-b border-forest-100 bg-white">
         <div className="container-x grid grid-cols-2 gap-8 py-12 sm:py-14 lg:grid-cols-4">
-          {stats.map((stat, i) => (
-            <Reveal key={stat.label} delay={i * 0.08} className="text-center lg:text-left">
+          {statKeys.map((key, i) => (
+            <Reveal key={key} delay={i * 0.08} className="text-center lg:text-left">
               <p className="font-display text-3xl font-semibold text-forest-700 sm:text-4xl">
-                {stat.value}
+                {t(`home.stats.${key}.value`)}
               </p>
-              <p className="mt-1 text-sm text-forest-800/60">{stat.label}</p>
+              <p className="mt-1 text-sm text-forest-800/60">{t(`home.stats.${key}.label`)}</p>
             </Reveal>
           ))}
         </div>
@@ -160,9 +151,9 @@ export default function Home() {
       <section className="bg-sand-50 py-20 sm:py-24">
         <div className="container-x">
           <SectionHeading
-            label="Browse by Interest"
-            title="What kind of traveller are you?"
-            description="Eight ways into the district — pick a mood and start exploring."
+            label={t('home.categories.label')}
+            title={t('home.categories.title')}
+            description={t('home.categories.description')}
           />
           <div className="mt-12">
             <CategoryGrid categories={categories} />
@@ -175,12 +166,12 @@ export default function Home() {
         <div className="container-x">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHeading
-              label="Popular Destinations"
-              title="The places travellers come for"
-              description="A first visit to the district usually begins with these six."
+              label={t('home.popularDestinations.label')}
+              title={t('home.popularDestinations.title')}
+              description={t('home.popularDestinations.description')}
             />
             <Link to="/destinations" className="btn-secondary shrink-0">
-              View all destinations
+              {t('home.popularDestinations.viewAll')}
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -198,14 +189,14 @@ export default function Home() {
               <div className="relative">
                 <motion.img
                   src="https://images.pexels.com/photos/26524727/pexels-photo-26524727.jpeg?auto=compress&cs=tinysrgb&w=1200"
-                  alt="Tiruvannamalai town surrounded by lush greenery"
+                  alt={t('home.discover.img1Alt')}
                   loading="lazy"
                   style={reducedMotion ? undefined : { y: editorialY }}
                   className="aspect-[4/3] w-full rounded-4xl object-cover shadow-card"
                 />
                 <img
                   src="https://images.pexels.com/photos/40053007/pexels-photo-40053007.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
-                  alt="Two hikers on a rocky mountain path"
+                  alt={t('home.discover.img2Alt')}
                   loading="lazy"
                   className="absolute -bottom-8 -right-4 hidden w-52 rounded-3xl object-cover shadow-lifted ring-4 ring-sand-50 sm:block lg:w-64"
                 />
@@ -213,28 +204,16 @@ export default function Home() {
             </Reveal>
             <Reveal delay={0.15}>
               <SectionHeading
-                label="Discover the District"
-                title="One district, many journeys"
+                label={t('home.discover.label')}
+                title={t('home.discover.title')}
               />
               <div className="mt-5 space-y-4 text-forest-800/75 sm:text-lg">
-                <p>
-                  Tiruvannamalai is far more than its famous temple town. In a single day you can
-                  stand beneath a thousand-year-old gopuram at dawn, walk forest trails to a hilltop
-                  cave by noon, and watch the sun slip behind a reservoir by evening.
-                </p>
-                <p>
-                  To the north, the Jawadhu Hills rise into tribal villages, jackfruit orchards and
-                  viewpoints above the clouds. To the east lie rock-cut cave shrines and countryside
-                  temples. Around it all, paddy fields, village ponds and quiet roads made for slow
-                  travel.
-                </p>
-                <p>
-                  Whether you come as a pilgrim, a trekker, a photographer or a family on a weekend
-                  out, the district holds a journey shaped to you.
-                </p>
+                <p>{t('home.discover.p1')}</p>
+                <p>{t('home.discover.p2')}</p>
+                <p>{t('home.discover.p3')}</p>
               </div>
               <Link to="/travel-guide" className="btn-primary mt-8">
-                Read the Travel Guide
+                {t('home.discover.cta')}
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </Reveal>
@@ -247,8 +226,8 @@ export default function Home() {
         <div className="container-x space-y-8 lg:space-y-12">
           <SectionHeading
             align="center"
-            label="Two Worlds, One District"
-            title="Nature and spirituality, side by side"
+            label={t('home.featureCards.label')}
+            title={t('home.featureCards.title')}
           />
           {featureCards.map((card, i) => (
             <Reveal key={card.id}>
@@ -260,19 +239,23 @@ export default function Home() {
                 <div className="group relative min-h-64 overflow-hidden sm:min-h-80 lg:min-h-[26rem]">
                   <img
                     src={card.image}
-                    alt={card.imageAlt}
+                    alt={t(`home.featureCards.${card.key}.imageAlt`)}
                     loading="lazy"
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </div>
                 <div className="flex flex-col justify-center p-8 sm:p-12 lg:p-16">
-                  <span className="section-label text-emerald2-300">{card.label}</span>
+                  <span className="section-label text-emerald2-300">
+                    {t(`home.featureCards.${card.key}.label`)}
+                  </span>
                   <h3 className="mt-3 font-display text-3xl font-medium text-white sm:text-4xl">
-                    {card.title}
+                    {t(`home.featureCards.${card.key}.title`)}
                   </h3>
-                  <p className="mt-4 max-w-md leading-relaxed text-white/70">{card.description}</p>
+                  <p className="mt-4 max-w-md leading-relaxed text-white/70">
+                    {t(`home.featureCards.${card.key}.description`)}
+                  </p>
                   <Link to={card.path} className="btn-ghost-light mt-8 self-start">
-                    Start exploring
+                    {t(`home.featureCards.${card.key}.cta`)}
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
@@ -289,7 +272,7 @@ export default function Home() {
       <section className="relative overflow-hidden py-24 sm:py-32">
         <motion.img
           src="https://images.pexels.com/photos/3987104/pexels-photo-3987104.jpeg?auto=compress&cs=tinysrgb&w=1920"
-          alt="A lone traveller on a long open road under a vast sky"
+          alt={t('home.inspiration.imageAlt')}
           loading="lazy"
           style={reducedMotion ? undefined : { y: inspirationY }}
           className="absolute inset-0 h-[120%] w-full object-cover"
@@ -299,15 +282,12 @@ export default function Home() {
           <Reveal>
             <div className="mx-auto max-w-3xl text-center">
               <span className="section-label justify-center text-emerald2-300">
-                Travel Inspiration
+                {t('home.inspiration.label')}
               </span>
               <h2 className="mt-4 font-display text-3xl font-medium text-white sm:text-5xl">
-                "The mountain is said to still the mind that walks around it."
+                {t('home.inspiration.quote')}
               </h2>
-              <p className="mx-auto mt-6 max-w-xl text-white/75">
-                Some journeys are measured in kilometres. This one is measured in silences — a road,
-                a hill and whatever you carry with you.
-              </p>
+              <p className="mx-auto mt-6 max-w-xl text-white/75">{t('home.inspiration.body')}</p>
             </div>
           </Reveal>
         </div>

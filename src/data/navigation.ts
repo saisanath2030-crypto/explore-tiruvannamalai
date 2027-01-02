@@ -1,62 +1,51 @@
-export interface NavItem {
-  label: string;
+export interface FooterLink {
+  key:
+    | 'home'
+    | 'destinations'
+    | 'exploreMap'
+    | 'aboutUs'
+    | 'arunachaleswararTemple'
+    | 'girivalamPath'
+    | 'ramanaAshram'
+    | 'jawadhuHills'
+    | 'sathanurDam'
+    | 'hotelsFood'
+    | 'travelGuide'
+    | 'experiences';
   path: string;
 }
 
-export const navItems: NavItem[] = [
-  { label: 'Home', path: '/' },
-  { label: 'Destinations', path: '/destinations' },
-  { label: 'Explore Map', path: '/explore-map' },
-  { label: 'Hotels & Food', path: '/hotels-food' },
-  { label: 'Travel Guide', path: '/travel-guide' },
-  { label: 'About Us', path: '/about-us' },
-];
-
 export interface FooterColumn {
-  title: string;
-  links: NavItem[];
+  key: 'quickLinks' | 'popularDestinations' | 'travelInformation';
+  links: FooterLink[];
 }
 
 export const footerColumns: FooterColumn[] = [
   {
-    title: 'Quick Links',
+    key: 'quickLinks',
     links: [
-      { label: 'Home', path: '/' },
-      { label: 'Destinations', path: '/destinations' },
-      { label: 'Explore Map', path: '/explore-map' },
-      { label: 'About Us', path: '/about-us' },
+      { key: 'home', path: '/' },
+      { key: 'destinations', path: '/destinations' },
+      { key: 'exploreMap', path: '/explore-map' },
+      { key: 'aboutUs', path: '/about-us' },
     ],
   },
   {
-    title: 'Popular Destinations',
+    key: 'popularDestinations',
     links: [
-      { label: 'Arunachaleswarar Temple', path: '/destinations' },
-      { label: 'Girivalam Path', path: '/destinations' },
-      { label: 'Ramana Maharshi Ashram', path: '/destinations' },
-      { label: 'Javadi Hills', path: '/destinations' },
-      { label: 'Sathanur Dam', path: '/destinations' },
+      { key: 'arunachaleswararTemple', path: '/destinations' },
+      { key: 'girivalamPath', path: '/destinations' },
+      { key: 'ramanaAshram', path: '/destinations' },
+      { key: 'jawadhuHills', path: '/destinations' },
+      { key: 'sathanurDam', path: '/destinations' },
     ],
   },
   {
-    title: 'Travel Information',
+    key: 'travelInformation',
     links: [
-      { label: 'Hotels & Food', path: '/hotels-food' },
-      { label: 'Travel Guide', path: '/travel-guide' },
-      { label: 'Experiences', path: '/experiences' },
+      { key: 'hotelsFood', path: '/hotels-food' },
+      { key: 'travelGuide', path: '/travel-guide' },
+      { key: 'experiences', path: '/destinations' },
     ],
   },
 ];
-
-export type Language = 'en' | 'ta';
-
-export const languages: { code: Language; native: string }[] = [
-  { code: 'en', native: 'English' },
-  { code: 'ta', native: 'தமிழ்' },
-];
-
-export const DEFAULT_LANGUAGE: Language = 'en';
-
-export function getStoredLanguage(): Language {
-  const stored = localStorage.getItem('et-language');
-  return stored === 'ta' ? 'ta' : 'en';
-}

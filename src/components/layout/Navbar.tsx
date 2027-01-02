@@ -1,18 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { Check, ChevronDown, Globe, Menu, Mountain, X } from 'lucide-react';
-import {
-  DEFAULT_LANGUAGE,
-  languages,
-  navItems,
-  getStoredLanguage,
-  type Language,
-} from '@/data/navigation';
+import { navItems } from '@/data/navigation';
+import i18n, { STORAGE_KEY, type AppLanguage } from '@/i18n';
 import { cn } from '@/lib/utils';
 
+const languages: { code: AppLanguage; native: string }[] = [
+  { code: 'en', native: 'English' },
+  { code: 'ta', native: 'தமிழ்' },
+];
+
 function LanguageSelector({ solid }: { solid: boolean }) {
-  const [language, setLanguage] = useState<Language>(DEFAULT_LANGUAGE);
+  const { t } = useTranslation();
+  const [language, setLanguage] = useState<AppLanguage>(i18n.language as AppLanguage);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -31,10 +33,11 @@ function LanguageSelector({ solid }: { solid: boolean }) {
 
   const current = languages.find((l) => l.code === language) ?? languages[0];
 
-  const select = (code: Language) => {
+  const select = (code: AppLanguage) => {
     setLanguage(code);
     setOpen(false);
-    localStorage.setItem('et-language', code);
+    void i18n.changeLanguage(code);
+    localStorage.setItem(STORAGE_KEY, code);
   };
 
   return (
@@ -44,7 +47,7 @@ function LanguageSelector({ solid }: { solid: boolean }) {
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label="Select language"
+        aria-label={t('common.labels.selectLanguage')}
         className={cn(
           'flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium transition-colors',
           solid
@@ -94,6 +97,7 @@ function LanguageSelector({ solid }: { solid: boolean }) {
 }
 
 export default function Navbar() {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
@@ -142,7 +146,7 @@ export default function Navbar() {
                 solid ? 'text-forest-900' : 'text-white'
               )}
             >
-              Explore Tiruvannamalai
+              {t('nav.brand')}
             </span>
             <span
               className={cn(
@@ -150,7 +154,7 @@ export default function Navbar() {
                 solid ? 'text-forest-600' : 'text-white/70'
               )}
             >
-              Tamil Nadu · India
+              {t('nav.brandSub')}
             </span>
           </span>
         </Link>
@@ -181,7 +185,7 @@ export default function Navbar() {
                       )}
                     />
                   )}
-                  <span className="relative">{item.label}</span>
+                  <span className="relative">{t(`nav.items.${item.key}`)}</span>
                 </span>
               )}
             </NavLink>
@@ -193,7 +197,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-label={open ? t('common.buttons.closeMenu') : t('common.buttons.openMenu')}
             aria-expanded={open}
             className={cn(
               'flex h-10 w-10 items-center justify-center rounded-full transition-colors xl:hidden',
@@ -262,7 +266,7 @@ export default function Navbar() {
                         )
                       }
                     >
-                      {item.label}
+                      {t(`nav.items.${item.key}`)}
                     </NavLink>
                   </motion.li>
                 ))}

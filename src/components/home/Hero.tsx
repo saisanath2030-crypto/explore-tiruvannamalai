@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { ArrowRight, ChevronDown, MapPin, Search } from 'lucide-react';
 
 const heroImage =
@@ -15,6 +16,7 @@ const suggestions = [
 ];
 
 export default function Hero() {
+  const { t } = useTranslation();
   const [query, setQuery] = useState('');
   const navigate = useNavigate();
   const reducedMotion = useReducedMotion();
@@ -45,7 +47,7 @@ export default function Hero() {
         >
           <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-white ring-1 ring-white/25 backdrop-blur-sm">
             <MapPin className="h-3.5 w-3.5" />
-            Tiruvannamalai · Tamil Nadu · India
+            {t('home.hero.badge')}
           </span>
 
           <h1 className="mt-6 font-display text-5xl font-medium text-white sm:text-6xl lg:text-7xl">
@@ -55,7 +57,7 @@ export default function Hero() {
               transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
               className="block"
             >
-              Explore
+              {t('home.hero.title1')}
             </motion.span>
             <motion.span
               initial={reducedMotion ? false : { opacity: 0, y: 40 }}
@@ -63,7 +65,7 @@ export default function Hero() {
               transition={{ duration: 0.8, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
               className="block italic text-emerald2-200"
             >
-              Tiruvannamalai
+              {t('home.hero.title2')}
             </motion.span>
           </h1>
 
@@ -73,7 +75,7 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="mt-5 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg"
           >
-            Discover the Land of Temples, Hills and Heritage.
+            {t('home.hero.subtitle')}
           </motion.p>
 
           <motion.form
@@ -89,8 +91,8 @@ export default function Hero() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               list="hero-suggestions"
-              placeholder="Search temples, hills, waterfalls…"
-              aria-label="Search destinations"
+              placeholder={t('home.hero.searchPlaceholder')}
+              aria-label={t('home.hero.searchAria')}
               className="w-full min-w-0 border-0 bg-transparent text-sm text-forest-950 placeholder:text-forest-800/40 focus:outline-none sm:text-base"
             />
             <datalist id="hero-suggestions">
@@ -99,7 +101,7 @@ export default function Hero() {
               ))}
             </datalist>
             <button type="submit" className="btn-primary shrink-0 !px-5 !py-2.5">
-              Search
+              {t('common.buttons.search')}
             </button>
           </motion.form>
 
@@ -110,7 +112,7 @@ export default function Hero() {
             className="mt-6 flex flex-wrap gap-3"
           >
             <Link to="/destinations" className="btn-primary">
-              Explore Destinations
+              {t('home.hero.ctaDestinations')}
               <ArrowRight className="h-4 w-4" />
             </Link>
           </motion.div>
