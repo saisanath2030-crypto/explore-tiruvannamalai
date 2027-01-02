@@ -8,6 +8,7 @@ import DestinationGallery from '@/components/destinations/DestinationGallery';
 import VisitorInfo from '@/components/destinations/VisitorInfo';
 import NearbyDestinations from '@/components/destinations/NearbyDestinations';
 import { destinations } from '@/data/destinations';
+import { googleMapsUrl, mapDestinations } from '@/data/mapLocations';
 import { useReducedMotion } from 'framer-motion';
 
 export default function DestinationDetail() {
@@ -29,6 +30,14 @@ export default function DestinationDetail() {
     const seen = new Set<string>();
     return combined.filter((d) => (seen.has(d.id) ? false : (seen.add(d.id), true))).slice(0, 3);
   }, [destination]);
+
+  const coordinate = useMemo(
+    () =>
+      destination
+        ? (mapDestinations.find((m) => m.slug === destination.slug)?.coordinates ?? null)
+        : null,
+    [destination]
+  );
 
   if (!destination) {
     return (
@@ -79,10 +88,10 @@ export default function DestinationDetail() {
           initial={reducedMotion ? false : { scale: 1.08 }}
           animate={reducedMotion ? undefined : { scale: 1 }}
           transition={{ duration: 2, ease: 'easeOut' }}
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-hero-overlay" />
-        <div className="container-x relative pb-14 pt-32 sm:pb-16 sm:pt-40">
+        <div className="absolute inset-0 bg-gradient-to-b from-forest-950/80 via-forest-950/45 to-forest-950/85" />
+        <div className="container-x relative pb-14 pt-28 sm:pb-16 sm:pt-36 lg:pt-44">
           <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1.5 text-sm">
             <Link to="/" className="text-white/70 transition-colors hover:text-white">
               Home
@@ -96,7 +105,7 @@ export default function DestinationDetail() {
               {destination.name}
             </span>
           </nav>
-          <h1 className="font-display text-4xl font-medium text-white sm:text-5xl lg:text-6xl">
+          <h1 className="max-w-3xl font-display text-3xl font-medium leading-tight text-white sm:text-5xl lg:text-6xl">
             {destination.name}
           </h1>
           <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -105,7 +114,7 @@ export default function DestinationDetail() {
               {destination.area} · {destination.category}
             </span>
           </div>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
+          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base sm:text-lg">
             {destination.intro}
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
@@ -139,7 +148,6 @@ export default function DestinationDetail() {
           )}
         </div>
       </section>
-
       {/* Gallery */}
       <DestinationGallery destination={destination} />
 
@@ -220,24 +228,18 @@ export default function DestinationDetail() {
             title="Finding your way there"
           />
           <Reveal delay={0.1}>
-            <div className="relative mx-auto mt-10 max-w-4xl overflow-hidden rounded-4xl shadow-card ring-1 ring-forest-100">
-              <div className="flex h-60 items-center justify-center bg-forest-50 sm:h-72">
-                <div className="px-6 text-center">
-                  <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-forest-100 text-forest-700">
-                    <MapPin className="h-7 w-7" />
-                  </span>
-                  <p className="mt-4 font-display text-xl font-semibold text-forest-900">
-                    Map coming soon
-                  </p>
-                  <p className="mt-1 text-sm text-forest-800/60">
-                    An embedded map for this destination will appear here.
-                  </p>
-                </div>
-              </div>
-              {destination.mapUrl && (
-                <div className="absolute inset-x-0 bottom-0 flex justify-center bg-gradient-to-t from-white/95 to-transparent p-6">
+            {coordinate ? (
+              <div className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-4xl shadow-card ring-1 ring-forest-100">
+                <iframe
+                  title={`Map of ${destination.name}`}
+                  src={`https://www.google.com/maps?q=${coordinate.lat},${coordinate.lng}&z=14&output=embed`}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="h-64 w-full border-0 sm:h-80"
+                />
+                <div className="flex justify-center p-5">
                   <a
-                    href={destination.mapUrl}
+                    href={googleMapsUrl(coordinate)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn-primary"
@@ -246,15 +248,27 @@ export default function DestinationDetail() {
                     <ArrowRight className="h-4 w-4" />
                   </a>
                 </div>
-              )}
-            </div>
+              </div>
+            ) : (
+              <div className="mx-auto mt-10 flex max-w-2xl flex-col items-center rounded-4xl bg-sand-50 p-8 text-center ring-1 ring-forest-100 sm:p-10">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-forest-100 text-forest-700">
+                  <MapPin className="h-5 w-5" />
+                </span>
+                <p className="mt-4 font-display text-lg font-semibold text-forest-900">
+                  Map point not verified yet
+                </p>
+                <p className="mt-1 text-sm text-forest-800/60">
+                  A verified map pin for this destination will appear here when confirmed.
+                </p>
+              </div>
+            )}
           </Reveal>
         </div>
       </section>
 
       {/* Nearby destinations */}
       {nearby.length > 0 && (
-        <section className="bg-sand-50 py-16 sm:py-20">
+        <section className="bg-sand-50 py-14 sm:py-18">
           <div className="container-x">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <SectionHeading
@@ -267,7 +281,7 @@ export default function DestinationDetail() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
-            <div className="mt-10">
+            <div className="mt-8">
               <NearbyDestinations destinations={nearby} />
             </div>
           </div>

@@ -54,7 +54,7 @@ export interface Destination {
   travelTips: string[];
 }
 
-const NOT_AVAILABLE = 'Information not available yet';
+const NOT_AVAILABLE = 'Information not verified yet';
 
 const galleryCorridor = [
   {
