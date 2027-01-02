@@ -4,6 +4,7 @@ import Home from '@/pages/Home';
 import Destinations from '@/pages/Destinations';
 import DestinationDetail from '@/pages/DestinationDetail';
 import ExploreMap from '@/pages/ExploreMap';
+import TripPlanner from '@/pages/TripPlanner';
 import HotelsFood from '@/pages/HotelsFood';
 import FoodRestaurants from '@/pages/FoodRestaurants';
 import RestaurantDetail from '@/pages/RestaurantDetail';
@@ -21,6 +22,7 @@ export default function App() {
           <Route path="/destinations" element={<Destinations />} />
           <Route path="/destinations/:slug" element={<DestinationDetail />} />
           <Route path="/explore-map" element={<ExploreMap />} />
+          <Route path="/trip-planner" element={<TripPlanner />} />
           <Route path="/hotels-food" element={<HotelsFood />} />
           <Route path="/food-restaurants" element={<FoodRestaurants />} />
           <Route path="/food-restaurants/:slug" element={<RestaurantDetail />} />

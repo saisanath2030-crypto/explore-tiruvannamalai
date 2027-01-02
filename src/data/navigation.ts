@@ -1,5 +1,5 @@
 export interface NavItem {
-  key: 'home' | 'destinations' | 'exploreMap' | 'hotelsFood' | 'travelGuide' | 'aboutUs';
+  key: 'home' | 'destinations' | 'exploreMap' | 'tripPlanner' | 'hotelsFood' | 'travelGuide' | 'aboutUs';
   path: string;
 }
 
@@ -7,6 +7,7 @@ export const navItems: NavItem[] = [
   { key: 'home', path: '/' },
   { key: 'destinations', path: '/destinations' },
   { key: 'exploreMap', path: '/explore-map' },
+  { key: 'tripPlanner', path: '/trip-planner' },
   { key: 'hotelsFood', path: '/hotels-food' },
   { key: 'travelGuide', path: '/travel-guide' },
   { key: 'aboutUs', path: '/about-us' },

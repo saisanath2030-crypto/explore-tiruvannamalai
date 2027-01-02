@@ -6,6 +6,7 @@ export default {
       home: 'Home',
       destinations: 'Destinations',
       exploreMap: 'Explore Map',
+      tripPlanner: 'Plan Your Trip',
       hotelsFood: 'Hotels & Food',
       travelGuide: 'Travel Guide',
       aboutUs: 'About Us',
